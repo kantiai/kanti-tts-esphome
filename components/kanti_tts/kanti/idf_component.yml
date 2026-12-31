@@ -1,0 +1,6 @@
+version: "1.0.1"
+description: "Kanti Tiny offline English speech"
+url: "https://kantiai.com"
+license: "Apache-2.0"
+dependencies:
+  idf: ">=5.2"

@@ -1,0 +1,22 @@
+name: Test
+on: [push, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  speak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 50 reference sentences
+        run: TMPDIR=$RUNNER_TEMP PROFILES=KANTI_COMPACT KANTI_SRC=components/kanti_tts/kanti/src bash test/run.sh
+  compile:
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {esphome: ['2026.12.3', '2026.9.1']}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q "esphome==${{ matrix.esphome }}"
+      - run: |
+          printf 'wifi_ssid: "test"\nwifi_password: "test-only-1"\n' > example/secrets.yaml
+          sed -E 's#source: github.*#source: {type: local, path: ../components}#' example/voice.yaml > example/local.yaml
+          esphome compile example/local.yaml
