@@ -20,3 +20,15 @@ jobs:
           printf 'wifi_ssid: "test"\nwifi_password: "test-only-1"\n' > example/secrets.yaml
           sed -E 's#source: github.*#source: {type: local, path: ../components}#' example/voice.yaml > example/local.yaml
           esphome compile example/local.yaml
+  installed:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q esphome
+      - name: Compile the example as a person would, from the tag
+        run: |
+          curl -sfO https://raw.githubusercontent.com/kantiai/kanti-tts-esphome/$GITHUB_REF_NAME/example/voice.yaml
+          printf 'wifi_ssid: "test"\nwifi_password: "test-only-1"\n' > secrets.yaml
+          esphome compile voice.yaml

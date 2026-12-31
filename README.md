@@ -65,7 +65,7 @@ The device makes the whole line first and then plays it, so a long text starts l
 
 ## What is tested
 
-Every change is compiled with ESPHome 2026.12, and the voice speaks 50 sentences on a computer where every sample is compared. It was not tried on a real board by us yet. If something is wrong on yours, please [tell us](https://github.com/kantiai/kanti-tts-esphome/issues).
+Every change is compiled with ESPHome 2026.9 and 2026.12, and the voice speaks 50 sentences on a computer where every sample is compared. It was not tried on a real board by us yet. If something is wrong on yours, please [tell us](https://github.com/kantiai/kanti-tts-esphome/issues).
 
 ## Licence
 
