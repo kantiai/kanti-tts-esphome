@@ -39,7 +39,7 @@ The text can be a template:
 ```yaml
 action: esphome.kanti_speak
 data:
-  text: The washing is done.
+  message: The washing is done.
 ```
 
 ## What you need

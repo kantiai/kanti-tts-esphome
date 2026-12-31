@@ -43,6 +43,6 @@ api:
   actions:
     - action: speak
       variables:
-        text: string
+        message: string
       then:
-        - kanti_tts.speak: !lambda "return text;"
+        - kanti_tts.speak: !lambda "return message;"
