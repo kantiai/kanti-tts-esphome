@@ -19,7 +19,7 @@ wifi:
   password: !secret wifi_password
 
 external_components:
-  - source: github://kantiai/kanti-tts-esphome@v1.0.1
+  - source: github://kantiai/kanti-tts-esphome@v1.0.2
 
 # MAX98357A amplifier
 i2s_audio:

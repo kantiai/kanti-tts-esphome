@@ -1,6 +1,6 @@
 # Kanti TTS for ESPHome
 
-**A small English voice that speaks offline, on the ESP32-S3 itself.** Your ESPHome device says "The washing is done" with no cloud, no API key and no text to speech server. The engine and the voice take 254 KB.
+**A small English voice that speaks offline, on the ESP32-S3 itself.** Your ESPHome device says "The washing is done" with no cloud, no API key and no text to speech server. The engine and the voice take about 520 KB of flash and 160 KB of RAM in the memory-saving build used here.
 
 [![Type a sentence and hear it made in your browser](https://raw.githubusercontent.com/kantiai/kanti-tts/main/assets/card.png)](https://kantiai.com/?utm_source=esphome&utm_medium=listing)
 
@@ -10,7 +10,7 @@
 
 ```yaml
 external_components:
-  - source: github://kantiai/kanti-tts-esphome@v1.0.1
+  - source: github://kantiai/kanti-tts-esphome@v1.0.2
 
 kanti_tts:
   speaker: amp        # the id of any ESPHome speaker

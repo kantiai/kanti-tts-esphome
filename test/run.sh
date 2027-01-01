@@ -7,7 +7,7 @@ s=${KANTI_SRC:-arduino/KantiTTS/src}
 if [ -e src/voice.c ]; then s=src; fi
 cc=${CC:-cc}
 opts=(-O2 -std=gnu99 -ffp-contract=off -fno-fast-math -fwrapv -fno-strict-aliasing '-DKT_WEIGHTS="kt_weights.h"' -I"$s")
-"$cc" "${opts[@]}" -x c -Dkt_say=reference -Dkt_init=ref_init -Dkt_ids=ref_ids -c "$s/engine/kt.c.inc" -o "$d/ref.o"
+"$cc" "${opts[@]}" -x c -Dkt_say=reference -Dkt_init=ref_init -Dkt_ids=ref_ids -Dkt_speed=ref_speed -c "$s/engine/kt.c.inc" -o "$d/ref.o"
 "$cc" "${opts[@]}" -c "$s/engine/g2p.c" -o "$d/g2p.o"
 for profile in ${PROFILES:-KANTI_FLASH KANTI_COMPACT KANTI_TEST_PSRAM}; do
   echo "$profile"
