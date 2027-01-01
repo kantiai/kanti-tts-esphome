@@ -10,7 +10,7 @@
 
 ```yaml
 external_components:
-  - source: github://kantiai/kanti-tts-esphome@v1.0.2
+  - source: github://kantiai/kanti-tts-esphome@v1.0.3
 
 kanti_tts:
   speaker: amp        # the id of any ESPHome speaker

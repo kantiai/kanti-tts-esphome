@@ -44,7 +44,7 @@ void KantiTTS::setup() {
 }
 
 void KantiTTS::dump_config() {
-  ESP_LOGCONFIG(TAG, "Kanti TTS 1.0.2:\n  Sound: %d Hz, 16 bit, mono", KANTI_SAMPLE_RATE);
+  ESP_LOGCONFIG(TAG, "Kanti TTS 1.0.3:\n  Sound: %d Hz, 16 bit, mono", KANTI_SAMPLE_RATE);
 }
 
 bool KantiTTS::speak(const std::string &text) {
